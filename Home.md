@@ -25,8 +25,8 @@ graph TD
     
     Nginx -->|APIリクエスト| Rails
     Nginx -->|静的ファイル配信| Vite
-    Rails --> MySQL
-    powerDNS --> MySQL
+    Rails --> |isupipe にアクセス|MySQL
+    powerDNS --> |isudns にアクセス|MySQL
 ```
 
 HTTPS リクエストのドメインはユーザページごとにサブドメインを持っている。
