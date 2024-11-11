@@ -25,7 +25,8 @@ graph TD
     
     Nginx -->|APIリクエスト| Rails
     Nginx -->|静的ファイル配信| Vite
-    Rails -->|DBクエリ| MySQL
+    Rails --> MySQL
+    powerDNS --> MySQL
 ```
 
 HTTPS リクエストのドメインはユーザページごとにサブドメインを持っている。
