@@ -42,10 +42,7 @@ https://nanami970.u.isucon.local/watch/7839 | nanami970 の動画
 # データベーススキーマ
 
 ```
-# 環境変数ロード
-export $(grep -v '^#' env.sh | xargs)
-
-mysql -u $ISUCON13_MYSQL_DIALCONFIG_USER -P $ISUCON13_MYSQL_DIALCONFIG_PORT -h $ISUCON13_MYSQL_DIALCONFIG_ADDRESS -p${ISUCON13_MYSQL_DIALCONFIG_PASSWORD:-isucon}
+sudo mysql
 
 show databases;
 +--------------------+
@@ -59,4 +56,112 @@ show databases;
 | sys                |
 +--------------------+
 6 rows in set (0.02 sec)
+```
+
+```mermaid
+erDiagram
+    users {
+        BIGINT id PK
+        VARCHAR name
+        VARCHAR display_name
+        VARCHAR password
+        TEXT description
+    }
+
+    icons {
+        BIGINT id PK
+        BIGINT user_id FK
+        LONGBLOB image
+    }
+
+    themes {
+        BIGINT id PK
+        BIGINT user_id FK
+        BOOLEAN dark_mode
+    }
+
+    livestreams {
+        BIGINT id PK
+        BIGINT user_id FK
+        VARCHAR title
+        TEXT description
+        VARCHAR playlist_url
+        VARCHAR thumbnail_url
+        BIGINT start_at
+        BIGINT end_at
+    }
+
+    reservation_slots {
+        BIGINT id PK
+        BIGINT slot
+        BIGINT start_at
+        BIGINT end_at
+    }
+
+    tags {
+        BIGINT id PK
+        VARCHAR name
+    }
+
+    livestream_tags {
+        BIGINT id PK
+        BIGINT livestream_id FK
+        BIGINT tag_id FK
+    }
+
+    livestream_viewers_history {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT livestream_id FK
+        BIGINT created_at
+    }
+
+    livecomments {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT livestream_id FK
+        VARCHAR comment
+        BIGINT tip
+        BIGINT created_at
+    }
+
+    livecomment_reports {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT livestream_id FK
+        BIGINT livecomment_id FK
+        BIGINT created_at
+    }
+
+    ng_words {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT livestream_id FK
+        VARCHAR word
+        BIGINT created_at
+    }
+
+    reactions {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT livestream_id FK
+        VARCHAR emoji_name
+        BIGINT created_at
+    }
+
+    users ||--o| icons : has
+    users ||--o| themes : has
+    users ||--o| livestreams : has
+    livestreams ||--o| livestream_tags : has
+    tags ||--o| livestream_tags : has
+    users ||--o| livestream_viewers_history : has
+    livestreams ||--o| livestream_viewers_history : has
+    users ||--o| livecomments : has
+    livestreams ||--o| livecomments : has
+    users ||--o| livecomment_reports : reports
+    livestreams ||--o| livecomment_reports : has
+    users ||--o| ng_words : has
+    livestreams ||--o| ng_words : has
+    users ||--o| reactions : reacts
+    livestreams ||--o| reactions : has
 ```
