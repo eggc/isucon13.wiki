@@ -35,6 +35,11 @@ https://nanami970.u.isucon.local/watch/7839 | nanami970 の動画
 # データベーススキーマ
 
 ```
+# 環境変数ロード
+export $(grep -v '^#' env.sh | xargs)
+
+mysql -u $ISUCON13_MYSQL_DIALCONFIG_USER -P $ISUCON13_MYSQL_DIALCONFIG_PORT -h $ISUCON13_MYSQL_DIALCONFIG_ADDRESS -p${ISUCON13_MYSQL_DIALCONFIG_PASSWORD:-isucon}
+
 show databases;
 +--------------------+
 | Database           |
