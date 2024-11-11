@@ -34,6 +34,7 @@ https://nanami970.u.isucon.local/watch/7839 | nanami970 の動画
 
 # データベーススキーマ
 
+```
 show databases;
 +--------------------+
 | Database           |
@@ -46,3 +47,4 @@ show databases;
 | sys                |
 +--------------------+
 6 rows in set (0.02 sec)
+```
