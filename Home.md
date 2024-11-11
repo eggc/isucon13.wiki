@@ -19,3 +19,10 @@ graph TD
     Nginx -->|静的ファイル配信| Vite
     Rails -->|DBクエリ| MySQL
 ```
+
+HTTPS リクエストのドメインはユーザページごとにサブドメインを持っている。
+
+- https://pipe.u.isucon.local/
+- https://test001.u.isucon.local/user
+- https://nanami970.u.isucon.local/watch/7839
+- ...
