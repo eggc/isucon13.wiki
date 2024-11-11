@@ -1,3 +1,5 @@
+# インフラ構成
+
 最初の設定では、サーバーは一台しかない。インフラ構成的には下記のような感じ。
 
 ```mermaid
@@ -30,3 +32,17 @@ https://pipe.u.isucon.local/ | ホーム画面
 https://test001.u.isucon.local/user | test001 のユーザ画面
 https://nanami970.u.isucon.local/watch/7839 | nanami970 の動画
 
+# データベーススキーマ
+
+show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| isudns             |
+| isupipe            |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.02 sec)
