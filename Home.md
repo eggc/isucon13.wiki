@@ -22,7 +22,9 @@ graph TD
 
 HTTPS リクエストのドメインはユーザページごとにサブドメインを持っている。
 
-- https://pipe.u.isucon.local/
-- https://test001.u.isucon.local/user
-- https://nanami970.u.isucon.local/watch/7839
-- ...
+URL | 内容
+-- | --
+https://pipe.u.isucon.local/ | ホーム画面
+https://test001.u.isucon.local/user | test001 のユーザ画面
+https://nanami970.u.isucon.local/watch/7839 | nanami970 の動画
+
