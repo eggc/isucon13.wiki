@@ -62,45 +62,29 @@ show databases;
 erDiagram
     users {
         BIGINT id PK
-        VARCHAR name
-        VARCHAR display_name
-        VARCHAR password
-        TEXT description
     }
 
     icons {
         BIGINT id PK
         BIGINT user_id FK
-        LONGBLOB image
     }
 
     themes {
         BIGINT id PK
         BIGINT user_id FK
-        BOOLEAN dark_mode
     }
 
     livestreams {
         BIGINT id PK
         BIGINT user_id FK
-        VARCHAR title
-        TEXT description
-        VARCHAR playlist_url
-        VARCHAR thumbnail_url
-        BIGINT start_at
-        BIGINT end_at
     }
 
     reservation_slots {
         BIGINT id PK
-        BIGINT slot
-        BIGINT start_at
-        BIGINT end_at
     }
 
     tags {
         BIGINT id PK
-        VARCHAR name
     }
 
     livestream_tags {
@@ -113,16 +97,12 @@ erDiagram
         BIGINT id PK
         BIGINT user_id FK
         BIGINT livestream_id FK
-        BIGINT created_at
     }
 
     livecomments {
         BIGINT id PK
         BIGINT user_id FK
         BIGINT livestream_id FK
-        VARCHAR comment
-        BIGINT tip
-        BIGINT created_at
     }
 
     livecomment_reports {
@@ -130,23 +110,18 @@ erDiagram
         BIGINT user_id FK
         BIGINT livestream_id FK
         BIGINT livecomment_id FK
-        BIGINT created_at
     }
 
     ng_words {
         BIGINT id PK
         BIGINT user_id FK
         BIGINT livestream_id FK
-        VARCHAR word
-        BIGINT created_at
     }
 
     reactions {
         BIGINT id PK
         BIGINT user_id FK
         BIGINT livestream_id FK
-        VARCHAR emoji_name
-        BIGINT created_at
     }
 
     users ||--o| icons : has
