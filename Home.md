@@ -1,4 +1,4 @@
-サーバーは一台しかない。インフラ構成的には下記のような感じ。
+最初の設定では、サーバーは一台しかない。インフラ構成的には下記のような感じ。
 
 ```mermaid
 graph TD
@@ -6,6 +6,7 @@ graph TD
         User[ユーザー]
     end
     
+    User -->|名前解決リクエスト| powerDNS
     User -->|HTTPSリクエスト| Nginx
     
     subgraph Server[サーバー]
@@ -13,6 +14,7 @@ graph TD
         Rails[Rails API サーバー]
         Vite[Viteでビルド済みjs]
         MySQL[MySQL データベース]
+        powerDNS
     end
     
     Nginx -->|APIリクエスト| Rails
