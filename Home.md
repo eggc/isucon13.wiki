@@ -17,7 +17,7 @@ graph TD
     
     subgraph Server[サーバー]
         Nginx[Nginx]
-        Rails[Rails API サーバー]
+        Rails[Puma]
         Vite[Viteでビルド済みjs]
         MySQL[MySQL データベース]
         powerDNS
