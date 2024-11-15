@@ -140,3 +140,41 @@ erDiagram
     users ||--o| reactions : reacts
     livestreams ||--o| reactions : has
 ```
+
+# 案1
+
+3台使う場合の案
+
+```mermaid
+graph TD
+    subgraph User_Device[ベンチマーカー]
+        User[ユーザー]
+    end
+    
+    User -->|名前解決リクエスト| powerDNS
+    User -->|HTTPSリクエスト| Nginx
+    
+    subgraph Server1
+        Nginx
+        Vite[Viteでビルド済みjs]
+        MySQL1
+        powerDNS
+    end
+
+    subgraph Server2
+        Rails[Puma]
+        memcached
+    end
+
+    subgraph Server3
+        MySQL2
+    end
+    
+    Nginx -->|APIリクエスト| Rails
+    Nginx -->|静的ファイル配信| Vite
+    powerDNS --> |isudns にアクセス|MySQL1
+    Rails --> |isupipe にアクセス|MySQL2
+    Rails --> memcached
+```
+
+静的ファイル配信とか DNS の負荷は大したことないなら Server1 でも Rails 動かした方がいい
