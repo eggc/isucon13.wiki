@@ -8,7 +8,7 @@
 
 ```mermaid
 graph TD
-    subgraph User_Device[ユーザエージェント]
+    subgraph User_Device[ベンチマーカー]
         User[ユーザー]
     end
     
