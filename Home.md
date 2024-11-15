@@ -19,7 +19,7 @@ graph TD
         Nginx[Nginx]
         Rails[Puma]
         Vite[Viteでビルド済みjs]
-        MySQL[MySQL データベース]
+        MySQL[MySQL]
         powerDNS
     end
     
